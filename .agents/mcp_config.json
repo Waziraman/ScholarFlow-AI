@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "firecrawl": {
+      "serverUrl": "https://mcp.firecrawl.dev/v2/mcp"
+    },
+    "context7": {
+      "serverUrl": "https://mcp.context7.com/mcp/oauth"
+    }
+  }
+}
