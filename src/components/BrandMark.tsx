@@ -1,4 +1,4 @@
-export function BrandMark({ size = 34 }: { size?: number }) {
+export function BrandMark({ size = 32 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -8,39 +8,31 @@ export function BrandMark({ size = 34 }: { size?: number }) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="64" height="64" rx="16" fill="#060D1D" />
+      <rect width="64" height="64" rx="16" fill="#0D241F" />
       <rect
-        x="1.5"
-        y="1.5"
-        width="61"
-        height="61"
-        rx="14.5"
-        stroke="#38BDF8"
-        strokeOpacity="0.35"
+        x="2"
+        y="2"
+        width="60"
+        height="60"
+        rx="14"
+        stroke="#EAB348"
+        strokeOpacity="0.45"
         strokeWidth="1.5"
       />
-      {/* Concentric orbital rings inspired by NASA Eyes */}
       <circle
         cx="32"
         cy="32"
-        r="20"
-        stroke="#38BDF8"
-        strokeOpacity="0.3"
-        strokeWidth="1.2"
-        strokeDasharray="3 4"
+        r="19"
+        stroke="#2F9E85"
+        strokeOpacity="0.45"
+        strokeWidth="1.3"
+        strokeDasharray="3.5 3.5"
       />
-      <ellipse
-        cx="32"
-        cy="32"
-        rx="23"
-        ry="10"
-        transform="rotate(-26 32 32)"
-        stroke="#38BDF8"
-        strokeOpacity="0.82"
-        strokeWidth="1.6"
+      <path
+        d="M32 14L36.2 27.8L50 32L36.2 36.2L32 50L27.8 36.2L14 32L27.8 27.8L32 14Z"
+        fill="#EAB348"
       />
-      <circle cx="32" cy="32" r="5.5" fill="#F5C451" />
-      <circle cx="51" cy="23" r="2.6" fill="#38BDF8" />
+      <circle cx="32" cy="32" r="4" fill="#B8422C" />
     </svg>
   );
 }

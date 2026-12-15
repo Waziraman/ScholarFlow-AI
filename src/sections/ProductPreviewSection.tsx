@@ -45,7 +45,7 @@ export function ProductPreviewSection({
   activeTab,
   onTabChange,
 }: ProductPreviewSectionProps) {
-  const [trackFilter, setTrackFilter] = useState<'ALL' | 'Type A' | 'Type B' | 'Regional'>('ALL');
+  const [trackFilter, setTrackFilter] = useState<'ALL' | 'Government' | 'Joint Degree' | 'University'>('ALL');
   const [scholarshipQuery, setScholarshipQuery] = useState<string>('');
   const [professorQuery, setProfessorQuery] = useState<string>('');
   const [selectedUniId, setSelectedUniId] = useState<string>(DEMO_UNIVERSITIES[0].id);
@@ -80,6 +80,7 @@ export function ProductPreviewSection({
     const matchesQuery =
       !q ||
       s.name.toLowerCase().includes(q) ||
+      s.country.toLowerCase().includes(q) ||
       s.degreeScope.toLowerCase().includes(q) ||
       s.fundingHighlights.some((h) => h.toLowerCase().includes(q));
     return matchesTrack && matchesQuery;
@@ -91,6 +92,7 @@ export function ProductPreviewSection({
     return (
       p.name.toLowerCase().includes(q) ||
       p.university.toLowerCase().includes(q) ||
+      p.country.toLowerCase().includes(q) ||
       p.department.toLowerCase().includes(q) ||
       p.researchFocus.some((topic) => topic.toLowerCase().includes(q))
     );
@@ -145,14 +147,14 @@ export function ProductPreviewSection({
   return (
     <section
       id="preview"
-      className="relative border-b border-slate-400/12 bg-[#02050E] py-20 sm:py-24 lg:py-28"
+      className="relative border-b border-[#13201C]/10 bg-[#F2ECE1] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader
-            eyebrow="Interactive Workspace Preview"
-            title="Inspect the CSC workspace before you apply."
-            description="Filter scholarship tracks, compare Chinese university profiles, toggle eligibility and document checklists, and test the human-reviewed outreach studio. All records below are illustrative sample data."
+            eyebrow="Interactive Workspace"
+            title="Try the workspace right here."
+            description="Filter tracks, check eligibility, inspect sample labs, and test the human-approved email studio."
             accentColor="cyan"
           />
           <div className="shrink-0">
@@ -160,8 +162,8 @@ export function ProductPreviewSection({
           </div>
         </div>
 
-        <div className="nasa-hud-panel mt-10 overflow-hidden rounded-[24px]">
-          <div className="border-b border-slate-400/12 bg-[#040915] px-4 pt-4 sm:px-6">
+        <div className="mt-10 overflow-hidden rounded-[24px] border border-[#0F5C4C]/35 bg-[#0D241F] text-[#FAF7F2] shadow-[0_28px_72px_rgba(13,36,31,0.22)]">
+          <div className="border-b border-[#FAF7F2]/12 bg-[#081714] px-4 pt-4 sm:px-6">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -170,7 +172,7 @@ export function ProductPreviewSection({
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/65" />
                 </div>
                 <span className="font-mono-meta text-xs text-[#CBD5E1]">
-                  csc-scholarship-workspace
+                  scholarshipflow-ai-workspace
                 </span>
                 <span className="font-mono-meta rounded-md border border-[#38BDF8]/25 bg-[#38BDF8]/10 px-2 py-0.5 text-[10px] font-medium text-[#38BDF8]">
                   Sample Cycle
@@ -245,10 +247,10 @@ export function ProductPreviewSection({
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h3 className="font-display text-lg font-semibold text-[#F8FAFC]">
-                        CSC Scholarship Tracks (Sample Overview)
+                        International Scholarship Programs (Sample Overview)
                       </h3>
                       <p className="text-xs text-[#94A3B8] sm:text-sm">
-                        Filter tracks to compare application channels and funding scope.
+                        Filter by program type or search by country to compare funding scope.
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -267,7 +269,7 @@ export function ProductPreviewSection({
                         />
                       </label>
                       <div className="flex flex-wrap gap-1.5">
-                        {(['ALL', 'Type B', 'Type A', 'Regional'] as const).map((filter) => (
+                        {(['ALL', 'Government', 'Joint Degree', 'University'] as const).map((filter) => (
                           <button
                             key={filter}
                             type="button"
@@ -278,7 +280,7 @@ export function ProductPreviewSection({
                                 : 'border-slate-400/20 bg-[#040915] text-[#CBD5E1] hover:border-slate-400/40'
                             }`}
                           >
-                            {filter === 'ALL' ? 'All Tracks' : filter}
+                            {filter === 'ALL' ? 'All Programs' : filter}
                           </button>
                         ))}
                       </div>
@@ -309,7 +311,9 @@ export function ProductPreviewSection({
                           <h4 className="font-display mt-3 text-base font-semibold text-[#F8FAFC]">
                             {item.name}
                           </h4>
-                          <p className="mt-1 text-xs text-[#94A3B8]">{item.degreeScope}</p>
+                          <p className="mt-1 text-xs text-[#94A3B8]">
+                            {item.country} · {item.degreeScope}
+                          </p>
 
                           <ul className="mt-4 space-y-2">
                             {item.fundingHighlights.map((highlight) => (
@@ -354,8 +358,8 @@ export function ProductPreviewSection({
                       University Discovery (Sample List)
                     </h3>
                     <p className="text-xs text-[#94A3B8]">
-                      Select a university profile to inspect CSC agency code and Master&apos;s
-                      notes.
+                      Select a university profile to inspect application portal, country, and
+                      graduate admission notes.
                     </p>
                     <div className="mt-3 space-y-2">
                       {DEMO_UNIVERSITIES.map((uni) => {
@@ -373,10 +377,12 @@ export function ProductPreviewSection({
                           >
                             <div>
                               <div className="text-sm font-semibold text-[#F8FAFC]">{uni.name}</div>
-                              <div className="text-xs text-[#94A3B8]">{uni.city}</div>
+                              <div className="text-xs text-[#94A3B8]">
+                                {uni.city}, {uni.country}
+                              </div>
                             </div>
                             <span className="font-mono-meta rounded-md bg-[#040915] px-2 py-1 text-[11px] text-[#38BDF8]">
-                              {uni.cscCode}
+                              {uni.portalCode}
                             </span>
                           </button>
                         );
@@ -388,7 +394,8 @@ export function ProductPreviewSection({
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-400/12 pb-4">
                       <div>
                         <span className="font-mono-meta text-[11px] text-[#38BDF8] uppercase">
-                          Agency Code {selectedUniversity.cscCode} · {selectedUniversity.city}
+                          Portal: {selectedUniversity.portalCode} · {selectedUniversity.city},{' '}
+                          {selectedUniversity.country}
                         </span>
                         <h4 className="font-display mt-1 text-xl font-semibold text-[#F8FAFC]">
                           {selectedUniversity.name}
@@ -400,7 +407,7 @@ export function ProductPreviewSection({
                     <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div className="rounded-lg border border-slate-400/12 bg-[#0E1C3A]/60 p-3.5">
                         <dt className="font-mono-meta text-[11px] text-[#94A3B8] uppercase">
-                          CSC Route Support
+                          Funding Routes Supported
                         </dt>
                         <dd className="mt-1 text-sm font-medium text-[#F8FAFC]">
                           {selectedUniversity.trackSupported}
@@ -469,8 +476,8 @@ export function ProductPreviewSection({
                         aria-hidden="true"
                       />
                       <span>
-                        <strong>Pre-Acceptance Note:</strong>{' '}
-                        {selectedUniversity.acceptanceLetterNote}
+                        <strong>Supervisor &amp; Admission Note:</strong>{' '}
+                        {selectedUniversity.supervisorNote}
                       </span>
                     </div>
                   </div>
@@ -617,7 +624,7 @@ export function ProductPreviewSection({
                     ) : null}
                     {filteredProfessors.map((prof) => {
                       const initials =
-                        prof.id === 'prof-chen' ? 'LC' : prof.id === 'prof-wang' ? 'WZ' : 'ML';
+                        prof.id === 'prof-weber' ? 'LW' : prof.id === 'prof-tanaka' ? 'HT' : 'LC';
                       return (
                         <div
                           key={prof.id}
@@ -640,7 +647,7 @@ export function ProductPreviewSection({
                             </h4>
                             <p className="text-xs text-[#CBD5E1]">{prof.title}</p>
                             <p className="mt-1 text-xs text-[#94A3B8]">
-                              {prof.university} · {prof.department}
+                              {prof.university} ({prof.country}) · {prof.department}
                             </p>
 
                             <div className="mt-4 flex flex-wrap gap-1.5">
@@ -793,7 +800,7 @@ export function ProductPreviewSection({
                       )}
                     </div>
                     <p className="mt-4 border-t border-slate-400/10 pt-3 text-[11px] text-[#94A3B8]">
-                      Demonstration preview only — CSC Scholarship Agent never sends emails
+                      Demonstration preview only — ScholarshipFlow AI never sends emails
                       autonomously.
                     </p>
                   </div>

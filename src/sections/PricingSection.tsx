@@ -23,12 +23,11 @@ const PRICING_TIERS: PlanTier[] = [
     badge: 'Open Access',
     cyclePrice: '$0',
     annualPrice: '$0',
-    description: 'Essential Chinese scholarship and university discovery for independent applicants.',
+    description: 'Free scholarship and university discovery for independent applicants.',
     features: [
-      'Interactive 3D Chinese University Orrery',
-      'CSC Type A & Type B track comparison',
-      'Master’s eligibility self-check list',
-      'Standard application dossier checklist',
+      '3D Chinese University Orrery',
+      'CSC Type A & Type B comparison',
+      'Eligibility & document checklists',
     ],
     ctaLabel: 'Explore Free Workspace',
   },
@@ -38,13 +37,12 @@ const PRICING_TIERS: PlanTier[] = [
     badge: 'Planned Pro',
     cyclePrice: '$19',
     annualPrice: '$29',
-    description: 'Structured multi-university preparation for an entire CSC admission intake.',
+    description: 'Full multi-university preparation for one CSC admission cycle.',
     features: [
       'Everything in Explorer',
-      'Side-by-side university agency & program tracker',
-      'Faculty lab alignment notes & source links',
-      'Outreach draft studio with human approval gate',
-      'Dual-portal deadline & milestone reminders',
+      'University agency & program tracker',
+      'Faculty lab notes & outreach studio',
+      'Dual-portal deadline reminders',
     ],
     highlighted: true,
     ctaLabel: 'Join Early Access',
@@ -55,12 +53,11 @@ const PRICING_TIERS: PlanTier[] = [
     badge: 'Institutional',
     cyclePrice: 'Custom',
     annualPrice: 'Custom',
-    description: 'For university career offices and student scholarship advising groups.',
+    description: 'Built for university career offices and student advising groups.',
     features: [
-      'Shared cohort readiness overview',
-      'Verified official portal checklist templates',
-      'Exportable dossier progress reports',
-      'Dedicated onboarding support',
+      'Shared cohort readiness view',
+      'Official portal checklist templates',
+      'Exportable progress reports',
     ],
     ctaLabel: 'Request Cohort Info',
   },
@@ -77,9 +74,9 @@ export function PricingSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader
-            eyebrow="Planned Workspace Tiers"
-            title="Transparent access built for international students."
-            description="Start free with the interactive scholarship explorer. Paid tiers below are concept plans for the upcoming full workspace—no billing is active in this frontend demo."
+            eyebrow="Planned Tiers"
+            title="Simple access for every applicant."
+            description="Start free with the explorer. Paid tiers are upcoming concepts—no billing is active here."
             accentColor="cyan"
           />
 

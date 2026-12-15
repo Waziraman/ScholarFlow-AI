@@ -7,25 +7,25 @@ const ILLUSTRATIVE_PERSPECTIVES = [
   {
     id: 'persp-1',
     quote:
-      'Having CSC Type A and Type B rules alongside university agency codes stopped me from mixing up embassy deadlines with direct university portals.',
+      'Seeing Type A and Type B rules next to university agency codes saved me from mixing up embassy and campus deadlines.',
     author: 'Prospective Master’s Applicant (Sample)',
-    track: 'Computer Science · CSC Type B Workflow',
+    track: 'Computer Science · CSC Type B',
     initials: 'AK',
   },
   {
     id: 'persp-2',
     quote:
-      'The human review gate on supervisor outreach kept every inquiry focused on real lab research rather than generic mass emails.',
+      'Reviewing every draft before copying kept my professor emails short, genuine, and tied to real lab work.',
     author: 'Graduate Engineering Candidate (Sample)',
-    track: 'Robotics & Control · Faculty Outreach',
+    track: 'Robotics & Control · Outreach',
     initials: 'MR',
   },
   {
     id: 'persp-3',
     quote:
-      'Tracking notarized transcripts, recommendation letters, and the Foreigner Physical Examination Form in one checklist removed last-minute portal stress.',
-    author: 'International Scholarship Applicant (Sample)',
-    track: 'Sustainable Infrastructure · Dossier Prep',
+      'Having transcripts, references, and the medical form on one checklist took the panic out of portal week.',
+    author: 'International Applicant (Sample)',
+    track: 'Civil Engineering · Dossier',
     initials: 'SN',
   },
 ] as const;
@@ -39,9 +39,9 @@ export function TestimonialsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader
-            eyebrow="Applicant Perspectives"
-            title="Built around the real bottlenecks CSC applicants face."
-            description="Illustrative workflow reflections showing how structured university codes, eligibility checks, and human-reviewed outreach streamline scholarship preparation."
+            eyebrow="Student Perspectives"
+            title="Designed around real applicant bottlenecks."
+            description="Illustrative reflections on how structured preparation removes scholarship guesswork."
             accentColor="gold"
           />
           <div className="shrink-0">

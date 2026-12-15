@@ -1,71 +1,70 @@
 import { BrandMark } from '../components/BrandMark';
+import type { WorkspaceTabId } from '../data/workspaceDemo';
 
-const FOOTER_LINKS = [
-  { label: '3D University Orrery', href: '#top' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Features', href: '#capabilities' },
-  { label: 'Workspace Preview', href: '#preview' },
-  { label: 'Testimonials', href: '#testimonials' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'FAQ', href: '#faq' },
-] as const;
+interface FooterProps {
+  onSelectWorkspaceTab: (tab: WorkspaceTabId) => void;
+}
 
-export function Footer() {
+export function Footer({ onSelectWorkspaceTab }: FooterProps) {
   return (
-    <footer className="border-t border-slate-400/12 bg-[#02050E] py-14 text-[#CBD5E1]">
+    <footer className="border-t border-[#FAF7F2]/10 bg-[#0A1C18] py-12 text-[#C8D8D2]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <a href="#top" className="inline-flex items-center gap-3">
-              <BrandMark size={32} />
-              <span className="font-display text-base font-semibold text-[#F8FAFC]">
-                CSC Scholarship Agent
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+          <div className="max-w-md">
+            <a href="#top" className="inline-flex items-center gap-2.5">
+              <BrandMark size={30} />
+              <span className="font-display text-base font-semibold text-[#FAF7F2]">
+                ScholarshipFlow AI
               </span>
             </a>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#94A3B8]">
-              An interactive Chinese Government Scholarship and university preparation workspace
-              designed to help international students organize their applications.
+            <p className="mt-2.5 text-sm leading-relaxed text-[#9EB5AD]">
+              One calm workspace to explore universities worldwide, compare international
+              scholarships, check eligibility, and prepare human-approved applications.
             </p>
           </div>
 
-          <div className="md:col-span-3">
-            <h3 className="font-mono-meta text-xs font-semibold tracking-[0.14em] text-[#F8FAFC] uppercase">
-              Navigation
-            </h3>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-              {FOOTER_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-[#94A3B8] transition-colors hover:text-[#38BDF8]"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="md:col-span-4">
-            <h3 className="font-mono-meta text-xs font-semibold tracking-[0.14em] text-[#F8FAFC] uppercase">
-              Workspace Notice
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
-              Local frontend demonstration — no personal data is transmitted, and no automated
-              emails or portal submissions are sent.
-            </p>
-          </div>
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-5 text-sm">
+            <a
+              href="#preview"
+              onClick={() => onSelectWorkspaceTab('universities')}
+              className="text-[#C8D8D2] transition-colors hover:text-[#F3C15A]"
+            >
+              Universities
+            </a>
+            <a
+              href="#preview"
+              onClick={() => onSelectWorkspaceTab('scholarships')}
+              className="text-[#C8D8D2] transition-colors hover:text-[#F3C15A]"
+            >
+              Scholarships
+            </a>
+            <a
+              href="#countries"
+              className="text-[#C8D8D2] transition-colors hover:text-[#F3C15A]"
+            >
+              Countries
+            </a>
+            <a
+              href="#how-it-works"
+              className="text-[#C8D8D2] transition-colors hover:text-[#F3C15A]"
+            >
+              How It Works
+            </a>
+            <a href="#faq" className="text-[#C8D8D2] transition-colors hover:text-[#F3C15A]">
+              FAQ
+            </a>
+          </nav>
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-4 border-t border-slate-400/12 pt-6 text-xs leading-relaxed text-[#94A3B8] sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col justify-between gap-3 border-t border-[#FAF7F2]/12 pt-6 text-xs leading-relaxed text-[#9EB5AD] sm:flex-row sm:items-center">
           <p className="max-w-3xl">
-            <strong className="text-[#CBD5E1]">Disclaimer:</strong> CSC Scholarship Agent is an
-            independent preparation workspace and is not affiliated with or endorsed by the China
-            Scholarship Council (CSC) or any listed university. All workspace entries are
-            illustrative demonstration data; verify requirements and deadlines on official portals.
+            <strong className="text-[#FAF7F2]">Disclaimer:</strong> Independent preparation
+            workspace—not affiliated with any government scholarship body or listed university. All
+            workspace records are illustrative sample data; verify final deadlines on official
+            portals.
           </p>
-          <span className="font-mono-meta shrink-0 text-[11px] text-[#94A3B8]">
-            Eyes on China Scholarships · Frontend Demo
+          <span className="font-mono-meta shrink-0 text-[11px] text-[#9EB5AD]">
+            Frontend Demo
           </span>
         </div>
       </div>

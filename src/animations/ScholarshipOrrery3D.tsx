@@ -16,8 +16,16 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { BrandMark } from '../components/BrandMark';
+import { TypewriterText } from './TypewriterText';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import type { WorkspaceTabId } from '../data/workspaceDemo';
+
+const HERO_TYPEWRITER_PHRASES = [
+  'Explore China’s top universities & CSC tracks.',
+  'Verify eligibility before you spend months applying.',
+  'Find faculty labs & draft human-approved outreach.',
+  'Organize every document and deadline in one place.',
+] as const;
 
 export interface OrbitalNodeData {
   id: string;
@@ -54,7 +62,7 @@ export const ORBITAL_NODES: OrbitalNodeData[] = [
     color: '#F5C451',
     accentHex: '#F5C451',
     summary:
-      'Leading research university in Beijing supporting CSC Type A and Type B graduate tracks across engineering, computing, and policy.',
+      'Top Beijing research hub supporting CSC Type A and Type B engineering, computing, and policy degrees.',
     highlights: ['Computer Science', 'Mechanical Engineering', 'Public Policy'],
     workspaceTab: 'universities',
   },
@@ -73,7 +81,7 @@ export const ORBITAL_NODES: OrbitalNodeData[] = [
     color: '#38BDF8',
     accentHex: '#38BDF8',
     summary:
-      'Comprehensive research university in Beijing offering English-taught graduate programs in economics, international studies, and sciences.',
+      'Comprehensive Beijing campus offering English-taught Master’s and PhD tracks in sciences and global studies.',
     highlights: ['International Studies', 'Data Science', 'Economics'],
     workspaceTab: 'universities',
   },
@@ -92,7 +100,7 @@ export const ORBITAL_NODES: OrbitalNodeData[] = [
     color: '#34D399',
     accentHex: '#34D399',
     summary:
-      'Major innovation hub in Hangzhou supporting CSC Type B High-Level Postgraduate tracks with strong AI and biomedical labs.',
+      'Hangzhou innovation leader with strong AI and biomedical labs on CSC Type B postgraduate tracks.',
     highlights: ['Artificial Intelligence', 'Biomedical Sciences', 'Civil Engineering'],
     workspaceTab: 'universities',
   },
@@ -111,7 +119,7 @@ export const ORBITAL_NODES: OrbitalNodeData[] = [
     color: '#60A5FA',
     accentHex: '#60A5FA',
     summary:
-      'Premier engineering and technology institution in Shanghai offering dual-portal CSC Type A and Type B Master’s and PhD routes.',
+      'Shanghai engineering powerhouse supporting dual-portal CSC Type A and Type B graduate admissions.',
     highlights: ['Electrical & Computer Eng.', 'Marine Architecture', 'Materials Science'],
     workspaceTab: 'universities',
   },
@@ -130,7 +138,7 @@ export const ORBITAL_NODES: OrbitalNodeData[] = [
     color: '#7DD3FC',
     accentHex: '#7DD3FC',
     summary:
-      'Internationally recognized Shanghai university with English-taught graduate programs in life sciences, finance, and global affairs.',
+      'Leading Shanghai university offering English-taught tracks in life sciences, finance, and public policy.',
     highlights: ['Global Public Policy', 'Life Sciences', 'Quantitative Finance'],
     workspaceTab: 'universities',
   },
@@ -149,7 +157,7 @@ export const ORBITAL_NODES: OrbitalNodeData[] = [
     color: '#A78BFA',
     accentHex: '#A78BFA',
     summary:
-      'Renowned aerospace and robotics powerhouse in Harbin participating in CSC Type B and bilateral postgraduate programs.',
+      'Harbin aerospace and robotics leader participating in CSC Type B and bilateral graduate programs.',
     highlights: ['Aerospace Engineering', 'Robotics & Control', 'Environmental Science'],
     workspaceTab: 'universities',
   },
@@ -168,7 +176,7 @@ export const ORBITAL_NODES: OrbitalNodeData[] = [
     color: '#F59E0B',
     accentHex: '#F5C451',
     summary:
-      'Compare direct Chinese University (Type B), Bilateral Embassy (Type A), and Silk Road priority tracks—covering tuition, housing, medical insurance, and stipend.',
+      'Compare direct University (Type B), Embassy (Type A), and Silk Road tracks covering tuition, housing, and stipend.',
     highlights: ['Full Tuition Waiver', 'Campus Housing', 'Monthly Living Stipend'],
     workspaceTab: 'scholarships',
   },
@@ -788,6 +796,25 @@ export function ScholarshipOrrery3D({ onOpenWorkspaceTab }: ScholarshipOrrery3DP
         </div>
       </header>
 
+      {/* ─── CONCISE HERO TYPEWRITER STATEMENT ──────────────────────── */}
+      <div className="pointer-events-none absolute top-[112px] left-3 z-20 max-w-[330px] sm:top-[84px] sm:left-5 sm:max-w-[430px]">
+        <div className="rounded-2xl border border-white/10 bg-[#040917]/68 px-4 py-3.5 backdrop-blur-md">
+          <p className="font-display text-lg font-semibold leading-snug tracking-tight text-[#F8FAFC] sm:text-2xl">
+            Study in China, <span className="text-[#F5C451]">without the guesswork.</span>
+          </p>
+          <p className="mt-1.5 min-h-[40px] text-xs leading-relaxed text-[#CBD5E1] sm:min-h-[44px] sm:text-sm">
+            <TypewriterText
+              phrases={HERO_TYPEWRITER_PHRASES}
+              mode="loop"
+              typingSpeedMs={36}
+              deletingSpeedMs={20}
+              pauseMs={2300}
+              caretClassName="bg-[#F5C451]"
+            />
+          </p>
+        </div>
+      </div>
+
       {/* ─── LEFT CONTEXTUAL TELEMETRY DRAWER (NASA Eyes Object Panel) ─ */}
       <AnimatePresence>
         {selectedNode ? (
@@ -867,10 +894,10 @@ export function ScholarshipOrrery3D({ onOpenWorkspaceTab }: ScholarshipOrrery3DP
             Applicant Guide
           </p>
           <p className="font-display truncate text-xs font-semibold text-[#F8FAFC]">
-            Drag to orbit China’s universities
+            Drag to orbit · Click any campus
           </p>
           <p className="mt-0.5 text-[11px] leading-snug text-[#94A3B8]">
-            Click any orbiting label to inspect CSC codes &amp; tracks.
+            Inspect CSC codes &amp; open the workspace below.
           </p>
         </div>
       </div>

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eyes on China Scholarships — CSC Scholarship &amp; University Explorer</title>
+    <title>ScholarshipFlow AI — Your bridge to the world’s top universities.</title>
     <meta
       name="description"
-      content="Interactive 3D Chinese Government Scholarship and Chinese university explorer. Orbit CSC tracks, inspect universities, check eligibility, and organize your application workspace."
+      content="Compare international scholarships across countries, explore top universities, check eligibility, match with faculty labs, and organize your application in one calm workspace."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,7 +25,7 @@
         align-items: center;
         justify-content: center;
         gap: 14px;
-        background: #02050e;
+        background: #0d241f;
         transition: opacity 0.35s ease;
       }
       #app-loader[data-hidden='true'] {
@@ -36,16 +36,16 @@
         width: 42px;
         height: 42px;
         border-radius: 9999px;
-        border: 1.5px solid rgba(56, 189, 248, 0.2);
-        border-top-color: #38bdf8;
-        border-right-color: #f5c451;
+        border: 1.5px solid rgba(250, 247, 242, 0.2);
+        border-top-color: #eab348;
+        border-right-color: #2f9e85;
         animation: loader-spin 0.85s linear infinite;
       }
       #app-loader span {
         font: 500 11px/1 'JetBrains Mono', ui-monospace, monospace;
         letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: #94a3b8;
+        color: #d7e3de;
       }
       @keyframes loader-spin {
         to {
@@ -59,10 +59,10 @@
       }
     </style>
   </head>
-  <body class="bg-[#02050E] text-[#F8FAFC] antialiased selection:bg-[#38BDF8]/30 selection:text-[#F8FAFC]">
+  <body class="bg-[#FAF7F2] text-[#13201C] antialiased selection:bg-[#0F5C4C]/20 selection:text-[#0D241F]">
     <div id="app-loader" role="status" aria-live="polite">
       <div class="ring" aria-hidden="true"></div>
-      <span>Initializing Scholarship Orrery</span>
+      <span>Loading ScholarshipFlow AI</span>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

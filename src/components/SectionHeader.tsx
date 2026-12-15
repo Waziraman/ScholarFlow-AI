@@ -5,15 +5,13 @@ interface SectionHeaderProps {
   title: string;
   description?: string;
   align?: 'left' | 'center';
-  accentColor?: 'gold' | 'jade' | 'navy' | 'cyan' | 'violet';
+  accentColor?: 'cyan' | 'gold' | 'violet';
 }
 
 const ACCENT_MAP = {
-  gold: 'border-[#F5C451]/35 bg-[#F5C451]/10 text-[#F5C451]',
-  jade: 'border-[#34D399]/30 bg-[#34D399]/10 text-[#34D399]',
-  navy: 'border-[#38BDF8]/30 bg-[#38BDF8]/10 text-[#38BDF8]',
-  cyan: 'border-[#38BDF8]/30 bg-[#38BDF8]/10 text-[#38BDF8]',
-  violet: 'border-[#8B5CF6]/30 bg-[#8B5CF6]/10 text-[#C4B5FD]',
+  cyan: 'border-[#0F5C4C]/25 bg-[#0F5C4C]/8 text-[#0F5C4C]',
+  gold: 'border-[#B8422C]/25 bg-[#B8422C]/8 text-[#B8422C]',
+  violet: 'border-[#D99B26]/35 bg-[#D99B26]/12 text-[#8E610B]',
 };
 
 export function SectionHeader({
@@ -27,18 +25,18 @@ export function SectionHeader({
     align === 'center' ? 'mx-auto text-center items-center' : 'text-left items-start';
 
   return (
-    <RevealBlock className={`flex max-w-3xl flex-col gap-3.5 ${alignment}`}>
+    <RevealBlock className={`flex max-w-2xl flex-col gap-3.5 ${alignment}`}>
       <span
-        className={`font-mono-meta inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium tracking-[0.14em] uppercase ${ACCENT_MAP[accentColor]}`}
+        className={`font-mono-meta inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium tracking-[0.13em] uppercase ${ACCENT_MAP[accentColor]}`}
       >
         <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
         {eyebrow}
       </span>
-      <h2 className="font-display text-[clamp(1.75rem,2.9vw,2.55rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-[#F8FAFC]">
+      <h2 className="font-display text-[clamp(1.7rem,3vw,2.55rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#13201C]">
         {title}
       </h2>
       {description ? (
-        <p className="max-w-[62ch] text-[15px] leading-[1.7] text-[#94A3B8] sm:text-base">
+        <p className="max-w-[58ch] text-[15px] leading-[1.68] text-[#3D524B] sm:text-base">
           {description}
         </p>
       ) : null}

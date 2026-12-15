@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, ArrowUp, CheckCircle2, Mail } from 'lucide-react';
 import { RevealBlock } from '../animations/RevealBlock';
+import { TypewriterText } from '../animations/TypewriterText';
 
 export function FinalCtaSection() {
   const [email, setEmail] = useState('');
@@ -20,30 +21,33 @@ export function FinalCtaSection() {
   return (
     <section
       id="get-started"
-      className="relative bg-[#02050E] py-20 sm:py-24 lg:py-28"
+      className="relative bg-[#F2ECE1] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <RevealBlock>
-          <div className="nasa-hud-panel relative overflow-hidden rounded-[28px] px-6 py-12 text-center sm:px-12 sm:py-16 lg:px-16">
+          <div className="relative overflow-hidden rounded-[28px] bg-[#0D241F] px-6 py-12 text-center text-[#FAF7F2] shadow-[0_24px_64px_rgba(13,36,31,0.28)] sm:px-12 sm:py-16 lg:px-16">
             <div
               aria-hidden="true"
-              className="mx-auto mb-6 h-0.5 w-16 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#F5C451]"
+              className="mx-auto mb-6 h-0.5 w-16 rounded-full bg-gradient-to-r from-[#2F9E85] to-[#EAB348]"
             />
 
-            <p className="font-mono-meta text-[11px] font-medium tracking-[0.16em] text-[#38BDF8] uppercase">
-              Early Access · Eyes on China Scholarships
+            <p className="font-mono-meta text-[11px] font-medium tracking-[0.16em] text-[#F3C15A] uppercase">
+              Early Access · ScholarshipFlow AI
             </p>
 
-            <h2 className="font-display mx-auto mt-4 max-w-2xl text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-[#F8FAFC] [text-wrap:balance]">
-              Start mapping your Chinese university and CSC scholarship path.
+            <h2 className="font-display mx-auto mt-4 min-h-[2.4em] max-w-2xl text-[clamp(1.75rem,3.2vw,2.7rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#FAF7F2] [text-wrap:balance]">
+              <TypewriterText
+                phrases={['Ready to map your study abroad path?']}
+                mode="once"
+                typingSpeedMs={38}
+                caretClassName="bg-[#EAB348]"
+              />
             </h2>
 
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-[1.7] text-[#94A3B8] sm:text-base">
-              Leave your email to receive updates when the full CSC Scholarship Agent workspace
-              opens, or jump straight into the interactive preview above.
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-[1.7] text-[#C8D8D2] sm:text-base">
+              Join early access for launch updates, or explore the interactive workspace above.
             </p>
 
-            {/* Interactive Email CTA Form */}
             <form
               onSubmit={handleSubmit}
               noValidate
@@ -52,7 +56,7 @@ export function FinalCtaSection() {
               <label className="relative flex-1">
                 <span className="sr-only">Email address for early access updates</span>
                 <Mail
-                  className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#94A3B8]"
+                  className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#9EB5AD]"
                   aria-hidden="true"
                 />
                 <input
@@ -64,12 +68,12 @@ export function FinalCtaSection() {
                   }}
                   placeholder="Enter your academic email..."
                   aria-invalid={status === 'error'}
-                  className="min-h-[50px] w-full rounded-full border border-slate-400/25 bg-[#040915] pr-4 pl-11 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#38BDF8] focus:outline-none"
+                  className="min-h-[50px] w-full rounded-full border border-[#FAF7F2]/25 bg-[#081714] pr-4 pl-11 text-sm text-[#FAF7F2] placeholder:text-[#8DA59D] focus:border-[#EAB348] focus:outline-none"
                 />
               </label>
               <button
                 type="submit"
-                className="group inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-6 text-sm font-semibold text-[#02050E] transition-all hover:bg-[#7DD3FC]"
+                className="group inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#EAB348] px-6 text-sm font-semibold text-[#0D241F] transition-all hover:bg-[#F4C462]"
               >
                 <span>Join Waitlist</span>
                 <ArrowRight
@@ -81,14 +85,14 @@ export function FinalCtaSection() {
 
             <div aria-live="polite" className="mt-3 min-h-[22px] text-xs">
               {status === 'error' ? (
-                <p className="text-rose-400">Please enter a valid email address.</p>
+                <p className="text-amber-300">Please enter a valid email address.</p>
               ) : status === 'submitted' ? (
-                <p className="inline-flex items-center gap-1.5 text-[#34D399]">
+                <p className="inline-flex items-center gap-1.5 text-[#4FD1A5]">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   <span>Recorded locally in this demo — no personal data was transmitted.</span>
                 </p>
               ) : (
-                <p className="text-[#94A3B8]">
+                <p className="text-[#9EB5AD]">
                   Frontend demonstration only · No spam and no external data transmission.
                 </p>
               )}
@@ -97,10 +101,10 @@ export function FinalCtaSection() {
             <div className="mt-6 flex justify-center">
               <a
                 href="#top"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#38BDF8]/55 hover:text-white"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#FAF7F2]/20 bg-[#FAF7F2]/8 px-5 text-xs font-medium text-[#E4EDE9] transition-colors hover:border-[#EAB348]/60 hover:text-white"
               >
-                <ArrowUp className="h-3.5 w-3.5 text-[#F5C451]" aria-hidden="true" />
-                <span>Return to 3D Scholarship Orrery</span>
+                <ArrowUp className="h-3.5 w-3.5 text-[#EAB348]" aria-hidden="true" />
+                <span>Back to Top</span>
               </a>
             </div>
           </div>

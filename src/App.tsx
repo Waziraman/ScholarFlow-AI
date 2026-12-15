@@ -1,13 +1,10 @@
 import { useState } from 'react';
 import { MotionConfig } from 'motion/react';
-import { ScholarshipOrrery3D } from './animations/ScholarshipOrrery3D';
 import { Navbar } from './sections/Navbar';
-import { KineticTickerRTL } from './animations/KineticTickerRTL';
+import { CraftHeroSection } from './sections/CraftHeroSection';
+import { CountriesSection } from './sections/CountriesSection';
 import { HowItWorksSection } from './sections/HowItWorksSection';
-import { CapabilitiesSection } from './sections/CapabilitiesSection';
 import { ProductPreviewSection } from './sections/ProductPreviewSection';
-import { TestimonialsSection } from './sections/TestimonialsSection';
-import { PricingSection } from './sections/PricingSection';
 import { FaqSection } from './sections/FaqSection';
 import { FinalCtaSection } from './sections/FinalCtaSection';
 import { Footer } from './sections/Footer';
@@ -18,29 +15,29 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#02050E] text-[#F8FAFC]">
+      <div className="relative min-h-screen bg-[#FAF7F2] text-[#13201C]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[#38BDF8] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#02050E]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[#0F5C4C] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#FAF7F2]"
         >
           Skip to main content
         </a>
+        <Navbar
+          activeWorkspaceTab={workspaceTab}
+          onSelectWorkspaceTab={setWorkspaceTab}
+        />
         <main id="main-content">
-          <ScholarshipOrrery3D onOpenWorkspaceTab={setWorkspaceTab} />
-          <Navbar />
-          <KineticTickerRTL />
+          <CraftHeroSection onOpenWorkspaceTab={setWorkspaceTab} />
+          <CountriesSection onSelectDestination={setWorkspaceTab} />
           <HowItWorksSection />
-          <CapabilitiesSection onSelectCapability={setWorkspaceTab} />
           <ProductPreviewSection
             activeTab={workspaceTab}
             onTabChange={setWorkspaceTab}
           />
-          <TestimonialsSection />
-          <PricingSection />
           <FaqSection />
           <FinalCtaSection />
         </main>
-        <Footer />
+        <Footer onSelectWorkspaceTab={setWorkspaceTab} />
       </div>
     </MotionConfig>
   );
